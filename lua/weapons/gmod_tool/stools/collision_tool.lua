@@ -86,7 +86,7 @@ function TOOL:LeftClick( trace )
 
 	local ply = self:GetOwner()
 	local tcg = self:GetClientNumber( "trace_col_group" )
-	if tcg ~= 0 then trace = getCustomTrace( ply, tcg ) end
+	if tcg ~= COLLISION_GROUP_NONE then trace = getCustomTrace( ply, tcg ) end
 
 	local ent = trace.Entity
 
@@ -208,7 +208,7 @@ if CLIENT then
 		local ply = self:GetOwner()
 		local tcg = self:GetClientNumber( "trace_col_group" )
 
-		local trace = getCustomTrace( ply, tcg ) -- custom trace mostly detects more entities than player's eye trace
+		local trace = tcg == COLLISION_GROUP_NONE and ply:GetEyeTrace() or getCustomTrace( ply, tcg )
 		local ent = trace.Entity
 
 		if not ( ent:IsValid() or ent:IsWorld() ) then return end
